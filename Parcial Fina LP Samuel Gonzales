@@ -1,0 +1,60 @@
+equipos = {
+    "Argentina": {"PJ":0, "G":0, "E":0, "P":0, "GF":0, "GC":0, "PTS":0},
+    "Brasil": {"PJ":0, "G":0, "E":0, "P":0, "GF":0, "GC":0, "PTS":0},
+    "Francia": {"PJ":0, "G":0, "E":0, "P":0, "GF":0, "GC":0, "PTS":0},
+    "España": {"PJ":0, "G":0, "E":0, "P":0, "GF":0, "GC":0, "PTS":0}
+}
+
+def registrar_partido(local, goles_local, visitante, goles_visitante):
+
+    equipos[local]["PJ"] += 1
+    equipos[visitante]["PJ"] += 1
+
+    equipos[local]["GF"] += goles_local
+    equipos[local]["GC"] += goles_visitante
+
+    equipos[visitante]["GF"] += goles_visitante
+    equipos[visitante]["GC"] += goles_local
+
+    if goles_local > goles_visitante:
+        equipos[local]["G"] += 1
+        equipos[visitante]["P"] += 1
+        equipos[local]["PTS"] += 3
+
+    elif goles_local < goles_visitante:
+        equipos[visitante]["G"] += 1
+        equipos[local]["P"] += 1
+        equipos[visitante]["PTS"] += 3
+
+    else:
+        equipos[local]["E"] += 1
+        equipos[visitante]["E"] += 1
+        equipos[local]["PTS"] += 1
+        equipos[visitante]["PTS"] += 1
+
+registrar_partido("Argentina", 2, "Brasil", 1)
+registrar_partido("Francia", 1, "España", 1)
+registrar_partido("Argentina", 3, "Francia", 0)
+
+tabla = sorted(
+    equipos.items(),
+    key=lambda x: (
+        x[1]["PTS"],
+        x[1]["GF"] - x[1]["GC"],
+        x[1]["GF"]
+    ),
+    reverse=True
+)
+
+print("TABLA DE POSICIONES")
+print("-"*50)
+
+for equipo, datos in tabla:
+    dg = datos["GF"] - datos["GC"]
+
+    print(
+        f"{equipo} | "
+        f"PTS:{datos['PTS']} | "
+        f"PJ:{datos['PJ']} | "
+        f"DG:{dg}"
+    )
