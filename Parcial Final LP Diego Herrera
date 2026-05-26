@@ -1,0 +1,103 @@
+from itertools import combinations
+
+def obtener_equipos():
+    equipos = input("Ingrese los equipos separados por comas: ")
+    lista = [e.strip() for e in equipos.split(",")]
+
+    if len(lista) < 2:
+        print("Debe haber al menos 2 equipos.")
+        return None
+
+    return lista
+
+
+def inicializar_tabla(equipos):
+    tabla = {}
+
+    for equipo in equipos:
+        tabla[equipo] = {
+            "puntos": 0,
+            "gf": 0,
+            "gc": 0
+        }
+
+    return tabla
+
+
+def jugar_partidos(equipos, tabla):
+
+    partidos = combinations(equipos, 2)
+
+    for local, visitante in partidos:
+
+        while True:
+            try:
+                resultado = input(f"{local} vs {visitante} (ejemplo 2-1): ")
+
+                goles_local, goles_visitante = map(int, resultado.split("-"))
+
+                break
+
+            except:
+                print("Formato incorrecto. Intente nuevamente.")
+
+        tabla[local]["gf"] += goles_local
+        tabla[local]["gc"] += goles_visitante
+
+        tabla[visitante]["gf"] += goles_visitante
+        tabla[visitante]["gc"] += goles_local
+
+        if goles_local > goles_visitante:
+            tabla[local]["puntos"] += 3
+
+        elif goles_local < goles_visitante:
+            tabla[visitante]["puntos"] += 3
+
+        else:
+            tabla[local]["puntos"] += 1
+            tabla[visitante]["puntos"] += 1
+
+
+def mostrar_tabla(tabla):
+
+    ranking = []
+
+    for equipo, datos in tabla.items():
+
+        diferencia = datos["gf"] - datos["gc"]
+
+        ranking.append([
+            equipo,
+            datos["puntos"],
+            datos["gf"],
+            datos["gc"],
+            diferencia
+        ])
+
+    ranking.sort(key=lambda x: (-x[1], -x[4], -x[2]))
+
+    print("\nTABLA DE POSICIONES")
+    print("-" * 50)
+    print(f"{'Pos':<5}{'Equipo':<15}{'Pts':<5}{'GF':<5}{'GC':<5}{'DG':<5}")
+
+    for i, equipo in enumerate(ranking, start=1):
+
+        print(f"{i:<5}{equipo[0]:<15}{equipo[1]:<5}{equipo[2]:<5}{equipo[3]:<5}{equipo[4]:<5}")
+
+
+def main():
+
+    equipos = obtener_equipos()
+
+    if equipos is None:
+        return
+
+    tabla = inicializar_tabla(equipos)
+
+    jugar_partidos(equipos, tabla)
+
+    mostrar_tabla(tabla)
+
+
+if __name__ == "__main__":
+    main()
