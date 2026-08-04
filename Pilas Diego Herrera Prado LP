@@ -1,0 +1,126 @@
+
+class Pila:
+    def __init__(self, capacidad):
+        self.capacidad = capacidad
+        self.pila = []
+
+    # Push
+    def push(self, elemento):
+        if self.isFull():
+            print(" La pila está llena.")
+        else:
+            self.pila.append(elemento)
+            print(f" '{elemento}' agregado a la pila.")
+
+    # Pop
+    def pop(self):
+        if self.isEmpty():
+            print(" La pila está vacía.")
+        else:
+            eliminado = self.pila.pop()
+            print(f"🗑️ Se eliminó: {eliminado}")
+
+    # Peek
+    def peek(self):
+        if self.isEmpty():
+            print(" La pila está vacía.")
+        else:
+            print(" Elemento en la cima:", self.pila[-1])
+
+    # isEmpty
+    def isEmpty(self):
+        return len(self.pila) == 0
+
+    # isFull
+    def isFull(self):
+        return len(self.pila) == self.capacidad
+
+    # Imprimir pila
+    def imprimir(self):
+        if self.isEmpty():
+            print("La pila está vacía.")
+        else:
+            print("Pila:", self.pila)
+
+    # Cantidad de elementos
+    def cantidad(self):
+        print("Cantidad de elementos:", len(self.pila))
+
+
+# Programa principal
+pila = None
+
+while True:
+    print("\n====== MENÚ PILA ======")
+    print("1. Crear pila")
+    print("2. Imprimir pila")
+    print("3. Cantidad de elementos")
+    print("4. Push (Insertar)")
+    print("5. Pop (Eliminar)")
+    print("6. Peek (Ver cima)")
+    print("7. isEmpty")
+    print("8. isFull")
+    print("9. Salir")
+
+    opcion = input("Seleccione una opción: ")
+
+    if opcion == "1":
+        capacidad = int(input("Ingrese la capacidad de la pila: "))
+        pila = Pila(capacidad)
+        print(" Pila creada correctamente.")
+
+    elif opcion == "2":
+        if pila:
+            pila.imprimir()
+        else:
+            print("Primero debe crear la pila.")
+
+    elif opcion == "3":
+        if pila:
+            pila.cantidad()
+        else:
+            print("Primero debe crear la pila.")
+
+    elif opcion == "4":
+        if pila:
+            dato = input("Ingrese el elemento: ")
+            pila.push(dato)
+        else:
+            print("Primero debe crear la pila.")
+
+    elif opcion == "5":
+        if pila:
+            pila.pop()
+        else:
+            print("Primero debe crear la pila.")
+
+    elif opcion == "6":
+        if pila:
+            pila.peek()
+        else:
+            print("Primero debe crear la pila.")
+
+    elif opcion == "7":
+        if pila:
+            if pila.isEmpty():
+                print(" La pila está vacía.")
+            else:
+                print(" La pila NO está vacía.")
+        else:
+            print("Primero debe crear la pila.")
+
+    elif opcion == "8":
+        if pila:
+            if pila.isFull():
+                print(" La pila está llena.")
+            else:
+                print(" La pila NO está llena.")
+        else:
+            print("Primero debe crear la pila.")
+
+    elif opcion == "9":
+        print("Programa finalizado.")
+        break
+
+    else:
+        print("Opción no válida.")
